@@ -37,7 +37,7 @@ jobs:
             started=$(date +%s)
             git pull --rebase --quiet || git rebase --abort || true
             python pia_checker.py || true
-            if ! git diff --quiet -- pia_state.json; then
+            if [ -n "$(git status --porcelain -- pia_state.json)" ]; then
               git add pia_state.json
               git commit --quiet -m "pia: $(TZ=Asia/Tokyo date '+%m/%d %H:%M')"
               for i in 1 2 3; do
