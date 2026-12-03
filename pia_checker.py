@@ -90,9 +90,20 @@ def check(w: dict, st: dict) -> None:
     page = get(url)
     n = page.count("予定枚数終了")
     old = st.get("soldout_count")
-    if old is not None and n < old:
+    # ぴあが待ち画面などの別ページを返すことがあるので、ふつうの販売ページか確かめる
+    if ev not in page or "席種" not in page:
+        print(f"[soldout] いつもと違うページだったので今回は判定しない（{len(page)}文字）")
+        return
+    sell = len(re.findall(r"発売中|残りわずか|空席あり|購入する|予約する", page))
+    old_sell = st.get("selling_count")
+    selling = old_sell is not None and sell > old_sell
+    if old is not None and n < old and selling:
         send_push(f"🎫 追加販売かも！ {name}", f"「予定枚数終了」が{old}→{n}に減りました", url)
+    elif old is not None and n < old:
+        print(f"[soldout] {old}→{n}に減ったが販売中の表示がないので通知しない")
+        return  # 基準値は変えない
     st["soldout_count"] = n
+    st["selling_count"] = sell
     print(f"[soldout] 予定枚数終了 {n}件")
 
     # 3. 新しい販売（rlsCd）
