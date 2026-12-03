@@ -1,0 +1,9 @@
+name: ぴあ接続テスト
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -o /dev/null -w "page %{http_code} %{size_download} %{time_total}\n" -m 30 -A "Mozilla/5.0 Chrome/131" "https://t.pia.jp/pia/ticketInformation.do?eventCd=2690239&rlsCd=002" || echo page-fail
+          curl -s -o /dev/null -w "event %{http_code} %{size_download} %{time_total}\n" -m 30 -A "Mozilla/5.0 Chrome/131" "https://t.pia.jp/pia/event/event.do?eventCd=2690239" || echo event-fail
