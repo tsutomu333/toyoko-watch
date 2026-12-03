@@ -1,0 +1,57 @@
+name: ぴあリセールウォッチ
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"    # 予備の起動（定期起動は遅れたり抜けたりするため）
+  workflow_dispatch: {}       # 手動実行／前の実行からのリレー起動
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: pia-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: ぴあチェック（約50分間、2分おきにループ）
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          INTERVAL_SEC: "120"
+          DURATION_SEC: "3000"
+        run: |
+          git config user.name  "pia-watch-bot"
+          git config user.email "pia-watch-bot@users.noreply.github.com"
+          end=$(( $(date +%s) + DURATION_SEC ))
+          while :; do
+            started=$(date +%s)
+            git pull --rebase --quiet || git rebase --abort || true
+            python pia_checker.py || true
+            if ! git diff --quiet -- pia_state.json; then
+              git add pia_state.json
+              git commit --quiet -m "pia: $(TZ=Asia/Tokyo date '+%m/%d %H:%M')"
+              for i in 1 2 3; do
+                git pull --rebase --quiet && git push --quiet && break
+                sleep 5
+              done
+            fi
+            now=$(date +%s)
+            [ $(( now + INTERVAL_SEC )) -gt $end ] && break
+            sleep $(( INTERVAL_SEC - (now - started) > 0 ? INTERVAL_SEC - (now - started) : 0 ))
+          done
+
+      - name: 次の実行をリレー起動
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pia-watch.yml --ref main
