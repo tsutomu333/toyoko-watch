@@ -84,6 +84,9 @@ def check(w: dict, st: dict) -> None:
         price = "、".join(sorted(set(re.findall(r"[\d,]+円", txt)))[:3])
         send_push(f"🎫 リセール出品！ {name}", f"{price or 'リセールが出ました'}　今すぐタップ", url)
     st["resale_hash"] = h
+    if has_resale:
+        st["resale_text"] = txt[:400]
+        st["resale_seen"] = now()
     print(f"[resale] {'あり' if has_resale else 'なし'}")
 
     # 2. 予定枚数終了の数
