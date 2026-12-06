@@ -107,5 +107,27 @@
   "member": false,
   "active": true,
   "created": "2026-12-04T10:45:52+09:00"
+ },
+ {
+  "id": "3e016ef0",
+  "hotels": [
+   "00032",
+   "00043",
+   "00165",
+   "00017",
+   "00044",
+   "00218"
+  ],
+  "label": "博多駅南・博多口駅前・博多駅バスターミナル前・博多駅前祇園・博多西中洲・福岡天神",
+  "pref": "福岡県",
+  "start": "2026-12-09",
+  "nights": 1,
+  "people": 2,
+  "rooms": 1,
+  "smoking": "all",
+  "room_keywords": [],
+  "member": false,
+  "active": true,
+  "created": "2026-12-06T15:51:13+09:00"
  }
 ]
