@@ -2,8 +2,8 @@
  "_meta": {
   "fail_streak": 0,
   "block_alerted": false,
-  "last_run": "2026-12-09T17:19:10+09:00",
-  "last_saved": "2026-12-09T17:19:10+09:00"
+  "last_run": "2026-12-09T17:35:11+09:00",
+  "last_saved": "2026-12-09T17:35:11+09:00"
  },
  "ae4d5097": {
   "status": "vacant",
@@ -23,12 +23,12 @@
    {
     "code": "00125",
     "name": "東横INN宮崎中央通",
-    "price": 8645,
+    "price": 11210,
     "url": "https://www.toyoko-inn.com/search/result/room_plan/?hotel=00125&people=1&room=1&smoking=all&start=2027-02-04&end=2027-02-05",
-    "rooms": 3
+    "rooms": 2
    }
   ],
-  "last_checked": "2026-12-09T17:18:22+09:00",
+  "last_checked": "2026-12-09T17:34:21+09:00",
   "error": null,
   "last_notified": "2026-12-08T11:49:49+09:00"
  },
@@ -37,7 +37,7 @@
   "vacant": 0,
   "vacant_hotels": [],
   "hotels": [],
-  "last_checked": "2026-12-09T17:18:34+09:00",
+  "last_checked": "2026-12-09T17:34:33+09:00",
   "error": null,
   "last_notified": "2026-12-05T21:25:58+09:00"
  },
@@ -64,7 +64,7 @@
     "rooms": 50
    }
   ],
-  "last_checked": "2026-12-09T17:18:37+09:00",
+  "last_checked": "2026-12-09T17:34:36+09:00",
   "error": null,
   "last_notified": "2026-12-07T10:27:15+09:00"
  },
@@ -73,7 +73,7 @@
   "vacant": 0,
   "vacant_hotels": [],
   "hotels": [],
-  "last_checked": "2026-12-09T17:18:49+09:00",
+  "last_checked": "2026-12-09T17:34:49+09:00",
   "error": null,
   "last_notified": "2026-12-08T20:42:45+09:00"
  },
@@ -92,7 +92,7 @@
     "rooms": 4
    }
   ],
-  "last_checked": "2026-12-09T17:18:52+09:00",
+  "last_checked": "2026-12-09T17:34:52+09:00",
   "error": null,
   "last_notified": "2026-12-09T02:46:52+09:00"
  },
@@ -101,7 +101,7 @@
   "vacant": 0,
   "vacant_hotels": [],
   "hotels": [],
-  "last_checked": "2026-12-09T17:19:06+09:00",
+  "last_checked": "2026-12-09T17:35:07+09:00",
   "error": null,
   "last_notified": "2026-12-09T13:05:51+09:00"
  }
