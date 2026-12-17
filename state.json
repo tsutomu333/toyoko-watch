@@ -1,30 +1,30 @@
 {
  "_meta": {
-  "fail_streak": 161,
-  "block_alerted": true,
-  "last_run": "2026-12-18T01:36:30+09:00",
-  "last_saved": "2026-12-18T01:36:30+09:00"
+  "fail_streak": 0,
+  "block_alerted": false,
+  "last_run": "2026-12-18T01:37:57+09:00",
+  "last_saved": "2026-12-18T01:37:57+09:00"
  },
  "ae4d5097": {
   "status": "error",
   "vacant": 0,
   "vacant_hotels": [],
   "hotels": [],
-  "last_checked": "2026-12-18T01:36:13+09:00",
+  "last_checked": "2026-12-18T01:37:12+09:00",
   "error": "HTTP 404",
   "last_notified": "2026-12-17T13:52:27+09:00"
  },
  "e9bcd601": {
-  "status": "error",
+  "status": "full",
   "vacant": 0,
   "vacant_hotels": [],
   "hotels": [],
-  "last_checked": "2026-12-18T01:36:16+09:00",
-  "error": "HTTP 404",
+  "last_checked": "2026-12-18T01:37:16+09:00",
+  "error": null,
   "last_notified": "2026-12-05T21:25:58+09:00"
  },
  "8588fd0d": {
-  "status": "error",
+  "status": "vacant",
   "vacant": 2,
   "vacant_hotels": [
    "00051",
@@ -46,26 +46,26 @@
     "rooms": 43
    }
   ],
-  "last_checked": "2026-12-18T01:36:19+09:00",
-  "error": "HTTP 404",
+  "last_checked": "2026-12-18T01:37:20+09:00",
+  "error": null,
   "last_notified": "2026-12-17T08:31:40+09:00"
  },
  "0ec9bcc5": {
-  "status": "error",
+  "status": "full",
   "vacant": 0,
   "vacant_hotels": [],
   "hotels": [],
-  "last_checked": "2026-12-18T01:36:23+09:00",
-  "error": "HTTP 404",
+  "last_checked": "2026-12-18T01:37:32+09:00",
+  "error": null,
   "last_notified": "2026-12-17T12:53:46+09:00"
  },
  "59bc04d1": {
-  "status": "error",
+  "status": "full",
   "vacant": 0,
   "vacant_hotels": [],
   "hotels": [],
-  "last_checked": "2026-12-18T01:36:26+09:00",
-  "error": "HTTP 404",
+  "last_checked": "2026-12-18T01:37:47+09:00",
+  "error": null,
   "last_notified": "2026-12-17T17:27:59+09:00"
  },
  "3e016ef0": {
