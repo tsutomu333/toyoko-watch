@@ -57,5 +57,19 @@
   "member": true,
   "active": true,
   "created": "2026-11-27T20:39:31+09:00"
+ },
+ {
+  "id": "61e8c2cb",
+  "hotel": "00032",
+  "hotel_name": "東横INN博多駅南",
+  "start": "2026-12-22",
+  "nights": 1,
+  "people": 2,
+  "rooms": 1,
+  "smoking": "noSmoking",
+  "room_keywords": [],
+  "member": true,
+  "active": true,
+  "created": "2026-12-19T14:37:21+09:00"
  }
 ]
